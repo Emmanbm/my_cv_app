@@ -1,0 +1,20 @@
+[project]
+name = "my-cv-app"
+version = "0.1.0"
+description = "Web Application created for fun with Flask to generate resumes for job offers"
+authors = [
+    {name = "Emmanbm",email = "emmanboyka@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "flask (>=3.1.2,<4.0.0)",
+    "python-dotenv (>=1.2.1,<2.0.0)",
+    "openai (>=2.7.1,<3.0.0)",
+    "flask-sqlalchemy (>=3.1.1,<4.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %} {% endblock title %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}" />
+    <script
+      src="{{ url_for('static', filename='js/script.js') }}"
+      defer></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="{{ url_for('main.home') }}">Accueil</a>
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer>Fait par Emmanuel Boika</footer>
+  </body>
+</html>

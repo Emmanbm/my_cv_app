@@ -1,0 +1,24 @@
+{% extends "base.html" %} {% block title %}{{ info }} - {{ user.firstname }} {{
+user.lastname }}{% endblock title %} {% block content %}
+<h1>{{ info }} - {{ user.firstname }} {{ user.lastname }}</h1>
+<a href="{{ url_for('infos.add_infos', user_id=user.id, info=info) }}"
+  >Ajouter</a
+>
+{% for item in user_infos %}
+<table border="1" cellpadding="6" style="margin-bottom: 10px">
+  {% for key, value in item.items() %}
+  <tr>
+    <td>{{ key|replace('_', ' ')|capitalize }}</td>
+    <td>
+      {% if value is string %}{{ value }}{% elif value is iterable %}
+      <ul>
+        {% for element in value %}
+        <li>{{ element }}</li>
+        {% endfor %}
+      </ul>
+      {% else %}{{ value }}{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endfor %} {% endblock content %}

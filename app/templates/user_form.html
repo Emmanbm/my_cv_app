@@ -1,0 +1,81 @@
+{% extends "base.html" %} {% block title %}Nouvel utilisateur {%endblock title%}
+{% block content %} {% for error in erros or [] %}
+<p style="color: red">{{ error }}</p>
+{% endfor %}
+
+<form method="post">
+  <div class="form-element">
+    <label for="firstname">Prénom</label>
+    <input type="text" name="firstname" id="firstname" required />
+  </div>
+
+  <div class="form-element">
+    <label for="lastname">Nom</label>
+    <input type="text" name="lastname" id="lastname" required />
+  </div>
+
+  <div class="form-element">
+    <label for="email">Email</label>
+    <input id="email" type="text" name="email" required />
+  </div>
+
+  <div class="form-element">
+    <label for="image">Photo</label>
+    <input id="image" type="file" name="image" accept="image/*" />
+  </div>
+
+  <div class="form-element">
+    <label for="phone">Téléphone</label>
+    <input type="text" name="phone" id="phone" />
+  </div>
+
+  <div class="form-element">
+    <label for="address">Adresse</label>
+    <input type="text" name="address" id="address" />
+  </div>
+
+  <div class="form-element">
+    <ul id="hard-skills"></ul>
+    <label for="input-hard-skills">Hard skills</label>
+    <input
+      id="input-hard-skills"
+      type="text"
+      name="hardskills"
+      placeholder="Python, Javascript, etc." />
+  </div>
+
+  <div class="form-element">
+    <ul id="soft-skills"></ul>
+    <label for="input-soft-skills">Soft skills</label>
+    <input
+      id="input-soft-skills"
+      type="text"
+      name="softskills"
+      placeholder="Autonomie, Discipline, etc." />
+  </div>
+
+  <div class="form-element">
+    <ul id="languages"></ul>
+    <label for="input-languages">Langues parlées</label>
+    <input
+      id="input-languages"
+      type="text"
+      name="languages"
+      placeholder="Français, Anglais, etc." />
+  </div>
+
+  <div class="form-element">
+    <ul id="interests"></ul>
+    <label for="input-interests">Centres d'intérêt</label>
+    <input
+      id="input-interests"
+      type="text"
+      name="interests"
+      placeholder="Musique, Films, etc." />
+  </div>
+
+  <div class="form-element">
+    <button type="submit">Créer l'utilisateur</button>
+  </div>
+</form>
+{% endblock content %}

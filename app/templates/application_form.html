@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block title %} Gestion des candidatures {%endblock
+title%} {% block content %}
+<h1>Nouvelle candidature</h1>
+<form method="post">
+  <label for="title">Titre du poste :</label><br />
+  <input type="text" id="title" name="title" required /> <br /><br />
+
+  <label for="company">Entreprise :</label><br />
+  <input type="text" id="company" name="company" required /> <br /><br />
+
+  <label for="description">Description :</label><br />
+  <textarea name="description" id="description"></textarea> <br /><br />
+
+  <label for="url">URL de l'offre :</label><br />
+  <input type="text" id="url" name="url" /><br /><br />
+
+  <label for="keywords">Mots clés à mettre en avant :</label><br />
+  <input
+    type="text"
+    id="keywords"
+    name="keywords"
+    placeholder="Python, React, Azure" /><br /><br />
+  <button type="submit">Créer</button>
+</form>
+{% endblock content %}
