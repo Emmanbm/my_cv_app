@@ -1,47 +1,16 @@
-{% extends "base.html" %} {% block title %} Gestion des candidatures {%endblock
-title%} {% block content %}
-<h1>Tableau de bord</h1>
-
-<p>
-  ➕
-  <a href="{{ url_for('user.new_user') }}">Ajouter un utilisateur</a>
-</p>
-
-<h2>Utilisateurs</h2>
+{% extends "base.html" %} {% block title %}Utilisateurs{% endblock title %} {%
+block content %}
+<h1>Liste des utilisateurs</h1>
 <ul>
   {% for user in users %}
   <li>
-    <a href="{{ url_for('user.user_detail', user_id=user.id) }}"
-      >{{ user.firstname }} {{ user.lastname }}</a
+    <a href="{{ url_for('user_detail', user_id=user.id) }}"
+      >{{ user.firstname }} {{ user.lastname }} - {{ user.email }}</a
     >
-    - {{ user.email }}
   </li>
   {% else %}
-  <li>Aucun utilisateur enregistré</li>
+  <li>Aucun utilisateur pour l'instant</li>
   {% endfor %}
 </ul>
-
-<h2>Toutes les candidatures</h2>
-<table border="1" cellpadding="6">
-  <tr>
-    <th>ID</th>
-    <th>Poste</th>
-    <th>Entreprise</th>
-    <th>Utilisateur</th>
-    <th>Statut</th>
-  </tr>
-  {% for app in applications %}
-  <tr>
-    <td>{{ app.id }}</td>
-    <td>{{ app.job_title }}</td>
-    <td>{{ app.company }}</td>
-    <td>{{ app.user.email }}</td>
-    <td>{{ app.status }}</td>
-  </tr>
-  {% else %}
-  <tr>
-    <td colspan="5">Aucune candidature</td>
-  </tr>
-  {% endfor %}
-</table>
+<a class="btn" href="{{ url_for('user_new') }}">Ajouter un utilisateur</a>
 {% endblock content %}

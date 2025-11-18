@@ -1,23 +1,20 @@
 from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
 from config import Config
-from app.extensions import db
-from app.routes.main_routes import main_bp
-from app.routes.user_routes import user_bp
-from app.routes.user_infos_routes import user_infos_bp
-from app.routes.application_routes import application_bp
+import os
+
+db = SQLAlchemy()
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
+    os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
+
     db.init_app(app)
 
-    app.register_blueprint(main_bp)
-    app.register_blueprint(user_bp)
-    app.register_blueprint(user_infos_bp)
-    app.register_blueprint(application_bp)
-
     with app.app_context():
+        from app import routes
         db.create_all()
 
     return app

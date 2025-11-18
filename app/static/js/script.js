@@ -1,56 +1,45 @@
-function addLink() {
-  const container = document.getElementById("links");
-  if (container) {
-    const div = document.createElement("div");
-    div.classList.add("link-block");
-    div.innerHTML = `
-    <input type="text" placeholder="Titre (ex: LinkedIn)" name="link_title">
-    <input type="text" placeholder="https://..." name="link_url">`;
-    container.appendChild(div);
-  }
-}
-
-function addSkill(id = "hard-skills", value = "") {
-  const container = document.getElementById(id);
-
-  if (container) {
-    const values = value.split(",");
-    if (!values.some((v) => v.trim())) container.replaceChildren();
-    values.forEach((v, index) => {
-      const li = document.createElement("li");
-      if (!v.trim()) {
-        return;
-      }
-      li.innerHTML = v.trim();
-      const children = container.children;
-      if (index >= children.length) {
-        container.appendChild(li);
-      } else {
-        container.replaceChild(li, children[index]);
-      }
+async function addSkill(type, userId) {
+  const input = document.getElementById(`${type}-input`);
+  if (input) {
+    const skill = input.value.trim();
+    if (!skill) return;
+    await fetch(`/users/${userId}/${type}/skills/add`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ skill }),
     });
+    location.reload();
   }
 }
+async function deleteSkill(skill, type, userId) {
+  console.log({ skill });
 
-document.addEventListener("DOMContentLoaded", () => {
-  const btnAddLink = document.getElementById("add-link-btn");
-  btnAddLink?.addEventListener("click", addLink);
+  await fetch(`/users/${userId}/${type}/skills/delete`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ skill }),
+  });
+  location.reload();
+}
 
-  const inputHardSkills = document.getElementById("input-hard-skills");
-  const inputSoftSkills = document.getElementById("input-soft-skills");
-  const inputLanguages = document.getElementById("input-languages");
-  const inputInterests = document.getElementById("input-interests");
+async function addLanguage(userId) {
+  const name = document.getElementById("lang-name")?.value.trim();
+  const level = document.getElementById("lang-level")?.value;
 
-  inputHardSkills?.addEventListener("input", (e) =>
-    addSkill("hard-skills", e.target.value)
-  );
-  inputSoftSkills?.addEventListener("input", (e) =>
-    addSkill("soft-skills", e.target.value)
-  );
-  inputLanguages?.addEventListener("input", (e) =>
-    addSkill("languages", e.target.value)
-  );
-  inputInterests?.addEventListener("input", (e) =>
-    addSkill("interests", e.target.value)
-  );
-});
+  if (!name) return;
+
+  await fetch(`/users/${userId}/languages/add`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, level }),
+  });
+  location.reload();
+}
+async function deleteLanguage(name, userId) {
+  await fetch(`/users/${userId}/languages/delete`, {
+    method: "DELETE",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name }),
+  });
+  location.reload();
+}

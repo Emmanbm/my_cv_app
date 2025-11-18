@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title %}Compétences{% endblock title %} {%
+block content %}
+<p><a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a></p>
+<h2>Compétences</h2>
+<div class="skills-section">
+  {% for skill_type in ['hard', 'soft'] %} {% if skill_type == 'hard' %} {% set
+  user_skills = user.hardskills %} {% elif skill_type == 'soft' %} {% set
+  user_skills = user.softskills %} {% else %} {% set user_skills = [] %} {%
+  endif %}
+
+  <h3>{{ skill_type.capitalize() }} Skills</h3>
+  <div id="{{ skill_type }}-container" class="chip-container">
+    {% for skill in user_skills %}
+    <div class="chip">
+      {{ skill }}
+      <span
+        class="chip-delete"
+        onclick="deleteSkill('{{ skill }}', '{{ skill_type }}', '{{ user.id }}')"
+        >x</span
+      >
+    </div>
+    {% endfor %}
+  </div>
+  <div class="skill-add">
+    <input
+      type="text"
+      id="{{ skill_type }}-input"
+      placeholder="Ajouter une compétence..." />
+    <button onclick="addSkill('{{ skill_type }}', '{{ user.id }}')">
+      Ajouter
+    </button>
+  </div>
+  {% endfor %}
+</div>
+{% endblock content %}

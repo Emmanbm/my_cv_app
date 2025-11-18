@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block title %}Liens externes{% endblock title %} {%
+block content %}
+<p><a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a></p>
+
+<h2>Liens externes</h2>
+<form method="post">
+  {% for item in extra_links %}
+  <label for="{{ item }}">{{ extra_links[item] }}</label>
+  <input type="url" name="{{ item }}" value="{{ user.links[item] }}" />
+  {% endfor %}
+</form>
+{% endblock content %}

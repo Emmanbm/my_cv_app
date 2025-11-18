@@ -1,0 +1,45 @@
+{% extends "base.html" %} {% block title %}Modifier {{ user.firstname }}{%
+endblock title %} {% block content %}
+<p><a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a></p>
+
+<h1>Modifier les informations de {{ user.firstname }} {{ user.lastname }}</h1>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post">
+  <label for="firstname">Prénom</label>
+  <input
+    type="text"
+    name="firstname"
+    id="firstname"
+    value="{{ user.firstname }}"
+    required />
+
+  <label for="lastname">Nom</label>
+  <input
+    type="text"
+    name="lastname"
+    id="lastname"
+    value="{{ user.lastname }}"
+    required />
+
+  <label for="email">Email</label>
+  <input
+    type="text"
+    name="email"
+    id="email"
+    value="{{ user.email }}"
+    required />
+
+  <label for="phone">Numéro de téléphone</label>
+  <input type="text" name="phone" id="phone" value="{{ user.phone or '' }}" />
+
+  <label for="city">Ville de résidence</label>
+  <input type="text" name="city" id="city" value="{{ user.city or '' }}" />
+
+  <button type="submit" class="btn">Enregistrer</button>
+</form>
+
+{% endblock content %}

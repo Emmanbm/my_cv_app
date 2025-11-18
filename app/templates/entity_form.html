@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block title %}{{ config.label }} de
+{{user.firstname }}{% endblock title %} {% block content %}
+<h1>{{ item and 'Modifier' or 'Ajouter' }} {{ config.label|lower }}</h1>
+
+<a href="{{ url_for('entity_list', user_id=user.id, entity=entity) }}"
+  >Retour</a
+>
+
+<form method="post">
+  {% for field in config.fields %}
+  <label for="{{ field }}">{{ config.fields[field] }}</label>
+  {% if field in ['missions'] %}
+  <textarea name="{{ field }}" rows="5" id="{{ field }}">
+{{ item[field] if item else '' }}</textarea
+  >
+  {% elif field in ['start_date', 'end_date'] %}
+  <input
+    type="date"
+    name="{{ field }}"
+    id="{{ field }}"
+    value="{{ item[field] if item else '' }}" />
+  {% else %}
+  <input
+    type="text"
+    name="{{ field }}"
+    id="{{ field }}"
+    value="{{ item[field] if item else '' }}" />
+  {% endif %} {% endfor %}
+  <button class="btn" type="submit">Enregistrer</button>
+</form>
+
+{% endblock content %}

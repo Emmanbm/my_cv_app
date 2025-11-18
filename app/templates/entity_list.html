@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% block title %}{{ config.label }} de {{
+user.firstname }}{% endblock title %}{% block content %}
+<p>
+  <a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a>
+</p>
+
+<h1>{{ config.label }} de {{ user.firstname }}</h1>
+
+<a
+  class="btn"
+  href="{{ url_for('entity_new', user_id=user.id, entity=entity) }}"
+  >Ajouter</a
+>
+
+<div class="list-container">
+  {% for item in items %}
+  <div class="list-item">
+    <div class="list-item-logo">
+      <img
+        src="{{ item.logo or url_for('static', filename='images/default_logo.jpg') }}"
+        alt="Logo"
+        class="logo" />
+    </div>
+    <div class="list-item-content">
+      <div class="list-item-header">{{ item[config.display_fields[0]] }}</div>
+      <div class="list-item-subheader">
+        {% for field in config.display_fields[1:] %} {{ item[field] }}{% if not
+        loop.last %} | {% endif %} {% endfor %}
+      </div>
+      <div class="list-item-actions">
+        <a
+          class="btn-small"
+          href="{{ url_for('entity_edit', user_id=user.id, entity=entity, item_id=item.id) }}"
+          >Modifier</a
+        >
+        <a
+          class="btn-small btn-danger"
+          href="{{ url_for('entity_delete', user_id=user.id, entity=entity, item_id=item.id) }}"
+          onclick="return confirm('Supprimer cet élément ?')"
+          >Supprimer</a
+        >
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <p>Aucun élément pour l'instant.</p>
+  {% endfor %}
+</div>
+{% endblock content %}

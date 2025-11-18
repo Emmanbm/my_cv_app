@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block title %}Photo de profil de {{ user.firstname
+}}{% endblock title %} {% block content %}
+<p><a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a></p>
+<h1>Photo de profil de {{ user.firstname }} {{ user.lastname }}</h1>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  <label for="photo">Choisir une image (png, jpg, jpeg, gif)</label>
+  <input type="file" name="photo" id="photo" accept="image/*" required />
+
+  <button type="submit" class="btn">Uploader</button>
+</form>
+
+{% endblock content %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %} {% block title %}Gérer les langues parlées{% endblock
+title %} {% block content %}
+<p><a href="{{ url_for('user_detail', user_id=user.id) }}">Retour</a></p>
+<h2>Langues parlées</h2>
+<div class="languages-section">
+  <div class="language-add">
+    <input type="text" id="lang-name" placeholder="Langue (ex: Français)" />
+    <select id="lang-level">
+      {% for level in language_levels %}
+      <option value="{{ level }}">{{ language_levels[level] }}</option>
+      {% endfor %}
+    </select>
+
+    <button onclick="addLanguage('{{ user.id }}')">Ajouter</button>
+  </div>
+  <div id="languages-container" class="language-list">
+    {% for lang in user.languages %}
+    <div class="chip {{ lang.level }}">
+      <strong>{{ lang.name }}</strong> - {{ lang.level }}
+      <span
+        class="chip-delete"
+        onclick="deleteLanguage('{{ lang.name }}', '{{ user.id }}')"
+        >x</span
+      >
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock content %}

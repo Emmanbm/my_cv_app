@@ -1,65 +1,69 @@
-{% extends "base.html" %} {% block title %}{{ user.firstname }} {{ user.lastname
-}}{%endblock title%} {% block content %}
-
-<h1>{{ user.firstname }} {{ user.lastname }}</h1>
-<h3>{{ user.email }}</h3>
-
-{% if user.image %}
-<img
-  src="{{ url_for('static', filename=user.image) }}"
-  alt="Photo de profile {{ user.firstname }}"
-  width="150"
-  style="border-radius: 8px" />
-{% else %}
-<p><i>Pas de photo de profil</i></p>
-{% endif %}
-<p>
-  <a
-    href="{{ url_for('infos.show_infos', user_id=user.id, info='experience') }}"
-    >Experience</a
-  >
-</p>
-
-<p>
-  <a href="{{ url_for('infos.show_infos', user_id=user.id, info='projects') }}"
-    >Projets</a
-  >
-</p>
-
-<p>
-  <a href="{{ url_for('infos.show_infos', user_id=user.id, info='education') }}"
-    >Education</a
-  >
-</p>
-
-<p>
-  ➕
-  <a href="{{ url_for('application.new_application', user_id=user.id) }}"
-    >Démarrer une nouvelle candidature</a
-  >
-</p>
-
+{% extends "base.html" %} {% block title %}Profil de {{ user.firstname }}{%
+endblock title %} {% block content %}
+<div class="user-card">
+  <div class="user-card-photo">
+    {% if user.profile_image %}
+    <img
+      src="{{ url_for('static', filename='uploads/' + user.profile_image.split('/')[-1]) }}"
+      alt="Photo de profil"
+      class="profile-image" />
+    {% else %}
+    <div class="avatar">{{ initials }}</div>
+    {% endif %}
+  </div>
+  <div class="user-card-info">
+    <div class="user-card-header">{{ user.firstname }} {{ user.lastname }}</div>
+    <div class="user-card-subheader">{{ user.email }}</div>
+    <div class="user-card-actions">
+      <a href="{{ url_for('user_edit', user_id=user.id) }}" class="btn"
+        >Modifier les informations</a
+      >
+      <a href="{{ url_for('user_upload_photo', user_id=user.id) }}" class="btn"
+        >Mettre à jour la photo de profil</a
+      >
+    </div>
+  </div>
+</div>
 <hr />
+<h2>Sections</h2>
+<ul class="section-list">
+  <li>
+    <a href="{{ url_for('get_skills', user_id=user.id) }}" class="btn"
+      >Ajouter des compétences</a
+    >
+  </li>
+  <li>
+    <a href="{{ url_for('get_languages', user_id=user.id) }}" class="btn"
+      >Ajouter des langues parlées</a
+    >
+  </li>
+  <li>
+    <a href="{{ url_for('user_extra', user_id=user.id) }}" class="btn"
+      >Ajouter des liens externes</a
+    >
+  </li>
+  <hr />
+  <li>
+    <a
+      href="{{ url_for('entity_list', user_id=user.id, entity='experiences') }}"
+      class="btn"
+      >Gérer les expériences professionnelles</a
+    >
+  </li>
+  <li>
+    <a
+      href="{{ url_for('entity_list', user_id=user.id, entity='projects') }}"
+      class="btn"
+      >Gérer les projets</a
+    >
+  </li>
+  <li>
+    <a
+      href="{{ url_for('entity_list', user_id=user.id, entity='education') }}"
+      class="btn"
+      >Gérer les formations</a
+    >
+  </li>
+</ul>
 
-<h2>Candidatures</h2>
-<table border="1" cellpadding="6">
-  <tr>
-    <th>Poste</th>
-    <th>Entreprise</th>
-    <th>Date</th>
-    <th>Statut</th>
-  </tr>
-  {% for app in user.applications %}
-  <tr>
-    <td>{{ app.job_title }}</td>
-    <td>{{ app.company }}</td>
-    <td>{{ app.created_at.strftime('%d/%m/%Y') }}</td>
-    <td>{{ app.status }}</td>
-  </tr>
-  {% else %}
-  <tr>
-    <td colspan="4">Aucune candidature enregistrée</td>
-  </tr>
-  {% endfor %}
-</table>
 {% endblock content %}
